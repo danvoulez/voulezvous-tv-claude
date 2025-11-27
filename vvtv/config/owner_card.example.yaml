@@ -1,0 +1,249 @@
+# CARTÃO DO DONO — Identidade Editorial da VVTV
+# Ajuste mensal (no começo, quinzenal)
+
+# ═══════════════════════════════════════════════════════════════
+# IDENTIDADE & MISSÃO
+# ═══════════════════════════════════════════════════════════════
+identity:
+  name: "VVTV"
+  tagline: "TV que se programa sozinha"
+  mission: "Entretenimento de qualidade, variedade inteligente, transmissão ininterrupta"
+
+  # Tom e estilo
+  tone:
+    - "informativo mas acessível"
+    - "variedade sem caos"
+    - "qualidade técnica sempre"
+
+# ═══════════════════════════════════════════════════════════════
+# TEMAS & PALAVRAS-CHAVE (O QUE A TV DEVE SER)
+# ═══════════════════════════════════════════════════════════════
+content:
+  # Temas principais (prioridade alta)
+  primary_themes:
+    - "documentários de ciência"
+    - "música independente"
+    - "curtas de animação"
+    - "entrevistas tech"
+
+  # Temas secundários (complementares)
+  secondary_themes:
+    - "stand-up comedy"
+    - "videoclipes artísticos"
+    - "palestras TED/TEDx"
+
+  # Palavras-chave para descoberta
+  keywords:
+    science: ["physics", "astronomy", "biology", "chemistry"]
+    music: ["indie", "electronic", "jazz", "ambient", "synthwave"]
+    tech: ["AI", "programming", "robotics", "space exploration"]
+    art: ["animation", "short film", "experimental"]
+
+  # O que EVITAR
+  avoid:
+    - "clickbait"
+    - "drama reality show"
+    - "conteúdo sensacionalista"
+    - "baixa qualidade técnica"
+
+# ═══════════════════════════════════════════════════════════════
+# QUOTAS & PROPORÇÕES
+# ═══════════════════════════════════════════════════════════════
+quotas:
+  # Proporção de música (% do tempo total)
+  music_percentage: 25  # 25% música, 75% vídeo
+
+  # Distribuição por tipo (música)
+  music_distribution:
+    indie: 40
+    electronic: 30
+    jazz: 20
+    ambient: 10
+
+  # Distribuição por tipo (vídeo)
+  video_distribution:
+    documentaries: 40
+    shorts: 25
+    interviews: 20
+    comedy: 15
+
+  # Diversidade temporal
+  min_hours_between_same_artist: 4
+  min_hours_between_same_theme: 2
+  max_same_category_in_row: 3
+
+# ═══════════════════════════════════════════════════════════════
+# JANELAS DE PROGRAMAÇÃO
+# ═══════════════════════════════════════════════════════════════
+schedule:
+  # Horário nobre (maior curadoria)
+  prime_time:
+    start: "19:00"
+    end: "23:00"
+    strategy: "best_quality_first"
+    curator_enabled: true
+
+  # Madrugada (mais experimental)
+  late_night:
+    start: "00:00"
+    end: "06:00"
+    strategy: "diverse_experimental"
+    curator_enabled: false
+
+  # Dia normal
+  daytime:
+    start: "06:00"
+    end: "19:00"
+    strategy: "balanced"
+    curator_enabled: true
+
+# ═══════════════════════════════════════════════════════════════
+# PADRÕES DE QUALIDADE (MÍNIMOS)
+# ═══════════════════════════════════════════════════════════════
+quality:
+  video:
+    min_resolution: "1280x720"  # HD mínimo
+    preferred_resolution: "1920x1080"
+    min_bitrate_mbps: 2.5
+    acceptable_codecs: ["h264", "h265", "vp9"]
+
+  audio:
+    min_bitrate_kbps: 128
+    preferred_bitrate_kbps: 256
+    target_loudness_lufs: -16  # Normalização
+    acceptable_codecs: ["aac", "opus", "mp3"]
+
+  general:
+    max_download_attempts: 3
+    abort_on_drm: true  # Pular se tiver DRM forte
+    require_hd_verification: true  # Play antes de baixar
+
+# ═══════════════════════════════════════════════════════════════
+# LIMITES DE REPETIÇÃO
+# ═══════════════════════════════════════════════════════════════
+repetition:
+  same_content:
+    min_days: 14  # Não repetir o mesmo vídeo/música em 14 dias
+
+  same_artist:
+    min_hours: 4  # Mínimo 4h entre mesmo artista
+    max_per_day: 3  # Máximo 3x por artista por dia
+
+  same_theme:
+    min_hours: 2
+    max_consecutive: 3
+
+# ═══════════════════════════════════════════════════════════════
+# CURADOR (IA VIGILANTE)
+# ═══════════════════════════════════════════════════════════════
+curator:
+  enabled: true
+
+  # Limites de segurança
+  limits:
+    max_changes_per_hour: 5
+    min_confidence_to_act: 0.75  # 75% de confiança mínima
+    max_reorder_percentage: 20  # Só pode reordenar 20% da lista
+
+  # O que o curador vigia
+  watch_for:
+    - "repetição excessiva"
+    - "falta de música"
+    - "sequência cansativa"
+    - "qualidade abaixo do padrão"
+    - "desbalanceamento de temas"
+
+  # Quando agir automaticamente (alta confiança)
+  auto_act_rules:
+    - condition: "confidence >= 0.90"
+      action: "reorder"
+    - condition: "confidence >= 0.85 and issue == 'repetition'"
+      action: "swap"
+    - condition: "confidence < 0.75"
+      action: "suggest_only"
+
+# ═══════════════════════════════════════════════════════════════
+# APRENDIZADO (D+1)
+# ═══════════════════════════════════════════════════════════════
+learning:
+  enabled: true
+
+  # Ciclo de aprendizado
+  daily_review_time: "04:00"  # Madrugada
+
+  # Métricas observadas
+  metrics:
+    - "retention_rate"
+    - "skip_rate"
+    - "buffer_health"
+    - "quality_score"
+    - "variety_score"
+
+  # Estratégia de teste
+  ab_testing:
+    enabled: true
+    test_percentage: 10  # 10% do tráfego
+    min_confidence_to_rollout: 0.70
+    rollback_if_worse: true
+
+  # Tipos de ajustes permitidos
+  allowed_adjustments:
+    - "theme_weights"
+    - "timing_windows"
+    - "quality_thresholds"
+
+  # NÃO ajustar automaticamente
+  protected:
+    - "identity"
+    - "avoid_list"
+    - "core_quotas"
+
+# ═══════════════════════════════════════════════════════════════
+# EMERGÊNCIA & FALLBACK
+# ═══════════════════════════════════════════════════════════════
+emergency:
+  # Quando entrar em modo emergência
+  trigger:
+    buffer_minutes_below: 30
+    consecutive_download_failures: 5
+
+  # O que fazer
+  actions:
+    - "pause_new_discoveries"
+    - "use_backup_playlist"
+    - "alert_operator"
+    - "reduce_quality_temporarily"
+
+  # Playlist de backup
+  backup_playlist_path: "/var/vvtv/emergency_playlist.m3u"
+
+# ═══════════════════════════════════════════════════════════════
+# MÉTRICAS & ALERTAS
+# ═══════════════════════════════════════════════════════════════
+monitoring:
+  # Painel de métricas
+  dashboard:
+    update_interval_seconds: 10
+    retention_days: 90
+
+  # Alertas
+  alerts:
+    - name: "buffer_low"
+      condition: "buffer_minutes < 60"
+      severity: "warning"
+
+    - name: "buffer_critical"
+      condition: "buffer_minutes < 30"
+      severity: "critical"
+
+    - name: "quality_degraded"
+      condition: "avg_quality_score < 0.7"
+      severity: "warning"
+
+    - name: "no_discoveries"
+      condition: "discoveries_last_hour == 0"
+      severity: "warning"
+
+    - name: "transmission_down"
+      condition: "stream_active == false"
+      severity: "critical"
